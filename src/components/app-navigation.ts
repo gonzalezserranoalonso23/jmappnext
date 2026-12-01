@@ -1,6 +1,7 @@
 import { Boxes, ClipboardList, FileBarChart, House, Package, PackageOpen, UsersRound } from "lucide-react";
+import type { Route } from "next";
 
-export type NavigationLink = { label: string; href: string; icon: typeof House };
+export type NavigationLink = { label: string; href: Route; icon: typeof House };
 export type NavigationGroup = { label: string; icon: typeof House; items: NavigationLink[] };
 
 export const navigation: NavigationLink[] = [
