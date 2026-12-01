@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f9f9f9;
+  --foreground: #171717;
+  --card: #ffffff;
+  --primary: #d92f39;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #737373;
+  --accent: #fff0f1;
+  --accent-foreground: #b8202a;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #d92f39;
+  --app-nav-height: calc(3.5rem + env(safe-area-inset-top, 0px));
+  --app-safe-bottom: min(env(safe-area-inset-bottom, 0px), 0.5rem);
+  --app-tab-height: calc(3.25rem + var(--app-safe-bottom));
+  --app-page-space-y: 0.75rem;
+}
+.dark { --background: #080808; --foreground: #f4f4f4; --card: #111111; --primary: #e4313a; --muted-foreground: #929292; --accent: #281416; --accent-foreground: #ff5b64; --border: #262626; --input: #333333; --ring: #e4313a; }
+
+@layer base {
+  * { @apply border-[#e5e5e5] outline-[#d92f39]/50; }
+  body { @apply bg-white text-[#171717]; font-family: "DM Sans", "Manrope", ui-sans-serif, system-ui, sans-serif; }
+  .dark body { @apply bg-[#080808] text-[#f4f4f4]; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+html { background-color: var(--background); overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html, body { min-height: 100%; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+body { overscroll-behavior-y: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+input::placeholder, textarea::placeholder { color: #737373; opacity: 1; }
+.dark input::placeholder, .dark textarea::placeholder { color: #b3b3b3; }
+a, button, [role="button"], [role="tab"], [role="option"], label, summary, input, textarea, select { touch-action: manipulation; }
+main a { touch-action: auto; }
+button, [role="button"], [role="tab"], [role="option"], .app-nav, .app-tab-bar { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+main, main :where(a, h1, h2, h3, h4, p, span, li, td, th, dd, dt) { user-select: text; -webkit-user-select: text; }
+img, svg { -webkit-user-drag: none; }
+
+.app-page-scroll { scrollbar-width: thin; }
+.page-content-shell { box-sizing: border-box; margin-inline: auto; width: 100%; max-width: 1760px; min-height: 100%; padding: var(--app-page-space-y) max(0.75rem, env(safe-area-inset-right, 0px)) var(--app-page-space-y) max(0.75rem, env(safe-area-inset-left, 0px)); }
+.app-brand-logo { box-shadow: 0 4px 14px rgb(228 49 58 / 20%); }
+.app-nav { padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); border-bottom-color: rgb(217 47 57 / 22%); }
+.app-tab-bar { padding-bottom: var(--app-safe-bottom); }
+.section-card, .dialog-card { border-color: #f0c4c6; background-image: linear-gradient(145deg, #fff2f3 0%, #ffffff 100%); box-shadow: 0 9px 22px rgb(85 20 24 / 8%); }
+.dark .app-nav { border-bottom-color: rgb(228 49 58 / 24%); }
+.dark .section-card, .dark .dialog-card { border-color: #442124; background-image: linear-gradient(145deg, #1d1112 0%, #111111 100%); box-shadow: 0 9px 22px rgb(85 20 24 / 16%); }
+
+@media (hover: none) and (pointer: coarse) {
+  a, button, [role="button"], [role="tab"], [role="option"], label, summary { transition: none; }
+  a:active, button:active, [role="button"]:active, [role="tab"]:active, [role="option"]:active { opacity: 0.65; }
+}
+@media (min-width: 640px) { :root { --app-page-space-y: 1.5rem; } .page-content-shell { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1280px) { :root { --app-nav-height: calc(4rem + env(safe-area-inset-top, 0px)); --app-tab-height: 0px; } html { scrollbar-gutter: stable; } .page-content-shell { padding-left: 2rem; padding-right: 2rem; } }
+@media print { .app-nav, .app-tab-bar { display: none !important; } .app-page-scroll { min-height: 0 !important; overflow: visible !important; padding: 0 !important; } .page-content-shell { max-width: none !important; padding: 0 !important; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

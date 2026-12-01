@@ -1,0 +1,6 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">JM</title>
+  <rect width="64" height="64" rx="14" fill="#D71920"/>
+  <path d="M17 18H24V39C24 43.7 21.4 46 17.2 46C14.6 46 12.3 45.1 10.8 43.2L15.2 39.1C15.8 40 16.5 40.5 17.3 40.5C18.3 40.5 19 39.9 19 38.5V23H17V18Z" fill="white"/>
+  <path d="M29 18H36L40.5 31L45 18H52V46H45.5V30.2L42 41H39L35.5 30.2V46H29V18Z" fill="white"/>
+</svg>
