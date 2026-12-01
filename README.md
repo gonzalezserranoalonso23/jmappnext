@@ -1,4 +1,4 @@
-# StockPilot
+# JM Control Panel
 
 Panel de control de inventario y ventas construido para desplegarse en Vercel.
 
