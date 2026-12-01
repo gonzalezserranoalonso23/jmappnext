@@ -32,3 +32,5 @@ coverage/
 
 # Deployment
 .vercel/
+.vercel
+.env*

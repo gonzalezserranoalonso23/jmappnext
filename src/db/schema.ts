@@ -10,10 +10,26 @@ export const users = pgTable("users", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const suppliers = pgTable("suppliers", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 180 }).notNull(),
+  contact: varchar("contact", { length: 160 }),
+  phone: varchar("phone", { length: 40 }),
+  deliveryDay: varchar("delivery_day", { length: 30 }),
+  isActive: boolean("is_active").notNull().default(true),
+});
+
+export const categories = pgTable("categories", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+});
+
 export const products = pgTable("products", {
   id: uuid("id").defaultRandom().primaryKey(),
   sku: varchar("sku", { length: 80 }).notNull().unique(),
   name: varchar("name", { length: 180 }).notNull(),
+  supplierId: uuid("supplier_id").references(() => suppliers.id, { onDelete: "set null" }),
+  categoryId: uuid("category_id").references(() => categories.id, { onDelete: "set null" }),
   stock: integer("stock").notNull().default(0),
   minStock: integer("min_stock").notNull().default(0),
   priceCents: integer("price_cents").notNull().default(0),

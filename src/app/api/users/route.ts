@@ -7,8 +7,8 @@ import { methodNotAllowed, withErrorHandling } from "@/lib/handle-errors";
 
 async function requireAdmin(request: Request) {
   const token = getBearerToken(request);
-  if (!token) return null;
-  try { const claims = await verifyToken(token); return claims.isAdmin ? claims : null; } catch { return null; }
+  if (!token) return false;
+  try { return (await verifyToken(token)).isAdmin === true; } catch { return false; }
 }
 
 export const GET = withErrorHandling(async (request: Request) => {

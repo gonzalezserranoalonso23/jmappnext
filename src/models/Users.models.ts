@@ -1,16 +1,10 @@
-export type UserDocument = {
-  id: string;
-  fullName: string;
-  username: string;
-  passwordHash: string;
-  isAdmin: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-};
+import type { InferSelectModel } from "drizzle-orm";
+import { users } from "@/db/schema";
 
-export type PublicUser = Omit<UserDocument, "passwordHash">;
+export type UserRecord = InferSelectModel<typeof users>;
+export type PublicUser = Omit<UserRecord, "passwordHash">;
 
-export function toPublicUser(user: UserDocument): PublicUser {
+export function toPublicUser(user: UserRecord): PublicUser {
   const { passwordHash: _passwordHash, ...publicUser } = user;
   return publicUser;
 }

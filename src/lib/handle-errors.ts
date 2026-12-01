@@ -7,20 +7,33 @@ export class ApiError extends Error {
   }
 }
 
+function getDatabaseErrorCode(error: unknown) {
+  if (typeof error !== "object" || error === null || !("code" in error)) return null;
+  return typeof error.code === "string" ? error.code : null;
+}
+
 export function handleErrors(error: unknown) {
   const requestId = crypto.randomUUID();
-  const isProduction = process.env.NODE_ENV === "production";
 
   if (error instanceof ApiError) {
     return NextResponse.json({ error: error.message, code: error.code, requestId }, { status: error.status });
   }
 
-  if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
+  const databaseCode = getDatabaseErrorCode(error);
+  if (databaseCode === "23505") {
     return NextResponse.json({ error: "El registro ya existe", code: "DUPLICATE_RECORD", requestId }, { status: 409 });
   }
 
+  if (databaseCode === "23503") {
+    return NextResponse.json({ error: "El registro está relacionado con otros datos", code: "RELATED_RECORD", requestId }, { status: 409 });
+  }
+
+  if (databaseCode === "22P02") {
+    return NextResponse.json({ error: "Los datos enviados no tienen un formato válido", code: "INVALID_DATA", requestId }, { status: 400 });
+  }
+
   console.error(`[${requestId}] API error`, error);
-  return NextResponse.json({ error: isProduction ? "Error interno del servidor" : "Error interno del servidor", code: "INTERNAL_ERROR", requestId }, { status: 500 });
+  return NextResponse.json({ error: "Error interno del servidor", code: "INTERNAL_ERROR", requestId }, { status: 500 });
 }
 
 type RouteHandler = (request: Request, context?: unknown) => Response | Promise<Response>;
