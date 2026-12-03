@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import axios from "axios";
-import { useAuthStore } from "@/lib/auth-store";
+import axios from 'axios';
+import { useAuthStore } from '@/lib/auth-store';
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "",
-  headers: { Accept: "application/json" },
+  baseURL: process.env.NEXT_PUBLIC_API_URL || '',
+  headers: { Accept: 'application/json' },
   withCredentials: false,
 });
 
 api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
+  const { token } = useAuthStore.getState();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -22,4 +22,3 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
-

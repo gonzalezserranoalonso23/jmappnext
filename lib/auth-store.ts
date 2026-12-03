@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import { jwtDecode } from "jwt-decode";
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { jwtDecode } from 'jwt-decode';
 
 export type SessionUser = {
   id: string;
@@ -26,11 +26,20 @@ export const useAuthStore = create<AuthState>()(
     (set) => ({
       token: null,
       user: null,
-      setSession: ({ token, user }) => {
+      setSession: ({ token, user: _user }) => {
         try {
           const claims = jwtDecode<TokenClaims>(token);
-          if (!claims.exp || claims.exp * 1000 <= Date.now()) return set({ token: null, user: null });
-          set({ token, user: { id: claims.id, fullName: claims.fullName, username: claims.username, isAdmin: claims.isAdmin } });
+          if (!claims.exp || claims.exp * 1000 <= Date.now())
+            return set({ token: null, user: null });
+          set({
+            token,
+            user: {
+              id: claims.id,
+              fullName: claims.fullName,
+              username: claims.username,
+              isAdmin: claims.isAdmin,
+            },
+          });
         } catch {
           set({ token: null, user: null });
         }
@@ -40,8 +49,16 @@ export const useAuthStore = create<AuthState>()(
         if (!token) return;
         try {
           const claims = jwtDecode<TokenClaims>(token);
-          if (!claims.exp || claims.exp * 1000 <= Date.now()) return set({ token: null, user: null });
-          set({ user: { id: claims.id, fullName: claims.fullName, username: claims.username, isAdmin: claims.isAdmin } });
+          if (!claims.exp || claims.exp * 1000 <= Date.now())
+            return set({ token: null, user: null });
+          set({
+            user: {
+              id: claims.id,
+              fullName: claims.fullName,
+              username: claims.username,
+              isAdmin: claims.isAdmin,
+            },
+          });
         } catch {
           set({ token: null, user: null });
         }
@@ -49,9 +66,8 @@ export const useAuthStore = create<AuthState>()(
       clearSession: () => set({ token: null, user: null }),
     }),
     {
-      name: "jm-control-panel-auth",
+      name: 'jm-control-panel-auth',
       partialize: (state) => ({ token: state.token, user: state.user }),
     },
   ),
 );
-

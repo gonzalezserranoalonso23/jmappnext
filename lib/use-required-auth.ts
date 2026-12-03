@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { jwtDecode } from "jwt-decode";
-import { useAuthStore } from "@/lib/auth-store";
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { jwtDecode } from 'jwt-decode';
+import { useAuthStore } from '@/lib/auth-store';
 
 export function useRequiredAuth() {
   const router = useRouter();
@@ -31,9 +31,12 @@ export function useRequiredAuth() {
     try {
       const { exp } = jwtDecode<{ exp?: number }>(token);
       const remaining = exp ? exp * 1000 - Date.now() : 0;
-      const timeout = window.setTimeout(() => {
-        useAuthStore.getState().validateStoredSession();
-      }, Math.max(remaining, 0));
+      const timeout = window.setTimeout(
+        () => {
+          useAuthStore.getState().validateStoredSession();
+        },
+        Math.max(remaining, 0),
+      );
       return () => window.clearTimeout(timeout);
     } catch {
       useAuthStore.getState().clearSession();
@@ -41,7 +44,7 @@ export function useRequiredAuth() {
   }, [ready, token]);
 
   useEffect(() => {
-    if (ready && !user) router.replace("/login");
+    if (ready && !user) router.replace('/login');
   }, [ready, router, user]);
 
   return { ready, user };
